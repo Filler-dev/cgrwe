@@ -17,8 +17,8 @@
   "devDependencies": {
     "@vitest/browser-playwright": "^5.1.2",
     "bootstrap-icons": "^1.13.2",
-    "playwright": "^1.65.2",
-    "vite": "^8.4.2",
+    "playwright": "^1.66.1",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2"
   }
 }
