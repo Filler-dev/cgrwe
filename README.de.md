@@ -4,7 +4,7 @@
 
 Prüft beliebig viele Kombinationen aus Text- und Hintergrundfarbe auf einen Blick gegen die Kontrastanforderungen der **WCAG 2.2**. Jede Farbe wird mit jeder anderen kombiniert. Jede Kachel zeigt das Kontrastverhältnis und die erreichte Stufe, auf Wunsch auch den nächstbesseren Farbton.
 
-Das Tool ist für den Desktop gedacht, läuft komplett im Browser und hat keine Laufzeit-Abhängigkeiten.
+Das Tool ist in erster Linie für den Desktop gedacht, läuft komplett im Browser und hat keine Laufzeit-Abhängigkeiten.
 
 ---
 
@@ -47,19 +47,19 @@ Das Tool ist für den Desktop gedacht, läuft komplett im Browser und hat keine 
 - **Die eigene Schreibweise bleibt erhalten.** Wer `hsl(30 100% 50%)` eingibt, findet das auch nach dem Sortieren oder Entfernen anderer Farben noch so im Textfeld.
 
 - **Hinweise unter dem Feld** nach einer kurzen Tipp-Pause:
-  - ungültige Zeilen, z. B. „Line 2 is not a valid color: `nope`."
-  - beim häufigsten Fehler, einem Komma statt Semikolon vor dem Label, ein Korrekturvorschlag: „Separate the label with a semicolon: `rgb(255, 0, 0); Red`."
-  - doppelte Farben, auch in unterschiedlicher Schreibweise: „Line 3 repeats line 1."
+  - ungültige Zeilen, z. B. „Zeile 2 ist keine gültige Farbe: `nope`."
+  - beim häufigsten Fehler, einem Komma statt Semikolon vor dem Label, ein Korrekturvorschlag: „Trenne den Namen mit einem Semikolon ab: `rgb(255, 0, 0); Red`."
+  - doppelte Farben, auch in unterschiedlicher Schreibweise: „Zeile 3 wiederholt Zeile 1."
 
   Ungültige Zeilen bleiben an ihrem Platz, auch wenn Farben entfernt, verschoben oder hinzugefügt werden.
 
-- **Gemeinsame oder getrennte Listen:** Standardmäßig dient eine Liste für Zeilen und Spalten. Mit „Use separate lists for text and backgrounds" lassen sich Hintergrundfarben (Zeilen) und Textfarben (Spalten) getrennt pflegen, und mit „Swap text and backgrounds" tauschen beide Listen den Platz.
+- **Gemeinsame oder getrennte Listen:** Standardmäßig dient eine Liste für Zeilen und Spalten. Mit „Getrennte Listen für Text und Hintergrund" lassen sich Hintergrundfarben (Zeilen) und Textfarben (Spalten) getrennt pflegen, und mit „Text und Hintergründe tauschen" tauschen beide Listen den Platz.
 
-- **Pipette:** „Pick a color from the screen" nimmt eine Farbe von einer beliebigen Stelle des Bildschirms auf. Das geht nur in Chrome und Edge, in anderen Browsern ist der Button ausgeblendet.
+- **Pipette:** „Farbe vom Bildschirm aufnehmen" nimmt eine Farbe von einer beliebigen Stelle des Bildschirms auf. Das geht nur in Chrome und Edge, in anderen Browsern ist der Button ausgeblendet.
 
 ### Das Grid
 
-- **Jede Kachel** zeigt das Kontrastverhältnis mit höchstens zwei Nachkommastellen (`21`, `15.7`, `4.49`) und die erreichte Stufe:
+- **Jede Kachel** zeigt das Kontrastverhältnis mit höchstens zwei Nachkommastellen (`21`, `15,7`, `4,49`) und die erreichte Stufe:
 
   | Stufe | Verhältnis | Bedeutung |
   |---|---|---|
@@ -93,27 +93,48 @@ Beim Überfahren oder Fokussieren eines Farbfelds erscheinen:
 | ‹ › bzw. ˄ ˅ | Spalte bzw. Zeile um eine Position verschieben |
 | ⋮⋮ | Ziehen zum Verschieben; am Rand scrollt das Grid mit |
 
-Bei gemeinsamer Liste („Your colors") verschiebt und entfernt eine Aktion die Farbe in Zeile und Spalte zugleich.
+Bei gemeinsamer Liste („Deine Farben") verschiebt und entfernt eine Aktion die Farbe in Zeile und Spalte zugleich.
 
 ### Teilen und Wiederfinden
 
-- **Der komplette Stand steht in der Adresse:** Farben, Labels, getrennte Listen, Kachelgröße und ausgeblendete Stufen. Eine kopierte Adresse öffnet das Grid bei anderen genauso.
+- **Der komplette Stand steht in der Adresse:** Farben, Labels, getrennte Listen, Kachelgröße und ausgeblendete Stufen. „Link kopieren" neben „Deine Farben" kopiert sie, immer ohne den Namen einer Palette, und sie öffnet das Grid bei anderen genauso.
 - **Zurück verlässt die Seite, Vorwärts kehrt zum letzten Stand zurück.** Änderungen erzeugen keine Einträge im Browserverlauf.
-- **Kürzel** für häufig genutzte Paletten, z. B. `/rwe` (siehe [Kürzel anlegen](#kürzel-anlegen)).
+
+### Eigene Paletten
+
+Namen eingeben und die aktuellen Farben speichern, samt Labels und getrennter Listen. Gespeicherte Paletten lassen sich laden, umbenennen und löschen; Speichern unter demselben Namen aktualisiert eine Palette. Laden, Aktualisieren und Löschen lassen sich direkt danach rückgängig machen.
+
+Paletten liegen nur im Local Storage dieses Browsers. Werden seine Daten gelöscht, sind sie weg; ein Link oder Lesezeichen hält länger.
+
+Das Link-Symbol neben einer Palette kopiert einen Link mit ihren Farben und ihrem Namen. Wer ihn öffnet, sieht sofort das Grid und kann die Palette speichern; ohne Klick wird nichts abgelegt. Ist der Name vergeben, wird sie als „Name 2" gespeichert. Das Angebot entfällt, wenn dieselben Farben schon gespeichert sind, und verschwindet, sobald die Farben bearbeitet werden. Der Name verschwindet dann aus der Adresse, ebenso nach dem Speichern. Der Empfänger bekommt eine Kopie: Spätere Änderungen an deiner Palette erreichen ihn nicht.
+
+### Export
+
+Die Buttons unten in der Sidebar laden herunter, was das Grid zeigt. In JSON, CSV und PNG fehlen ausgeblendete Stufen.
+
+| Format | Inhalt |
+|---|---|
+| CSS | jede Farbe als Variable, benannt nach ihrem Label: `--color-dark-gray: #404040;` |
+| JSON | beide Farblisten und alle Kombinationen mit Verhältnis und Stufe |
+| CSV | eine Zeile pro Kombination, etwa für Excel; auf Deutsch mit Semikolon und Dezimalkomma |
+| PNG | das ganze Grid als Bild, im aktuellen Design |
 
 ### Feedback
 
-„Feedback & bug reports" in der Sidebar öffnet eine E-Mail mit vorausgefülltem Betreff und der aktuellen Seitenadresse. So lässt sich ein gemeldeter Fehler mit einem Klick nachstellen.
+„Feedback & Fehler melden" in der Sidebar öffnet eine E-Mail mit vorausgefülltem Betreff und der aktuellen Seitenadresse. So lässt sich ein gemeldeter Fehler mit einem Klick nachstellen.
 
 ### Darstellung
 
-- **Helles und dunkles Design** folgen automatisch der Einstellung des Betriebssystems. Die Kacheln zeigen in beiden Designs die unveränderten Farben.
+- **Hell, dunkel oder System:** Der Schalter oben in der Sidebar legt das Design fest. „System" ist die Voreinstellung und folgt dem Betriebssystem. Die Kacheln zeigen immer die unveränderten Farben.
+- **Deutsch oder Englisch:** Beim ersten Besuch gilt die Sprache des Browsers, und Englisch, wenn es keine von beiden ist. Die Namen der Stufen sind in beiden Sprachen gleich; auf Deutsch stehen Verhältnisse mit Dezimalkomma. Das Impressum gibt es nur auf Deutsch.
+- **Beides bleibt gespeichert**, und zwar im Local Storage des Browsers. In der Adresse steht es nicht, ein geteilter Link öffnet sich also mit den Einstellungen des Empfängers.
+- **Schmale Bildschirme:** Bis 700 px rückt das Grid über die Einstellungen, damit ein geteilter Link auch auf dem Handy lesbar ist. Der erste Tipp auf eine Farbe oder Kachel blendet dort die Buttons ein.
 - **Systemschrift:** Es werden keine Schriften geladen.
 
 ### Barrierefreiheit
 
 - **Tastatur:** Alle Funktionen sind ohne Maus bedienbar, auch das Verschieben (WCAG 2.1.1, 2.5.7).
-- **Sprunglink** „Skip to contrast grid" beim ersten Tab (WCAG 2.4.1).
+- **Sprunglink** „Zum Kontrastraster springen" beim ersten Tab (WCAG 2.4.1).
 - **Klickflächen** von mindestens 24 × 24 px (WCAG 2.5.8).
 - **Screenreader:** beschriftete Buttons, Landmarks, gruppierte Filter, Statusmeldungen beim Kopieren, Verschieben und Hinzufügen, verknüpfte Fehlermeldungen (WCAG 1.3.1, 3.3.1, 4.1.3).
 - **Kontraste der Oberfläche** erfüllen selbst die WCAG, in beiden Designs.
@@ -138,6 +159,7 @@ Die Linearisierung der sRGB-Kanäle nutzt den Schwellenwert 0.04045 aus WCAG 2.2
 | `bg` | Hintergrundfarben (Zeilen), nur bei getrennten Listen | `FFFFFF%0AF2F2F2` |
 | `size` | Kachelgröße in px (45–300), nur wenn nicht 80 | `120` |
 | `hide` | ausgeblendete Stufen, kommagetrennt, nur wenn welche ausgeblendet sind | `large,fail` |
+| `name` | Name einer geteilten Palette, bis sie gespeichert oder ihre Farben bearbeitet werden | `Meine+Marke` |
 
 Die Farblisten enthalten den Text der Eingabefelder, eine Farbe pro Zeile. Damit die Adresse kurz und lesbar bleibt, entfällt das `#` vor Hex-Farben am Zeilenanfang und wird beim Laden wieder ergänzt. `;`, `,` und Leerzeichen (als `+`) bleiben unkodiert.
 
@@ -168,18 +190,6 @@ VITE_FEEDBACK_EMAIL=[Feedback-Adresse]
 
 Vite liest die `.env` nur beim Start. Nach einer Änderung muss der Entwicklungsserver neu gestartet werden.
 
-### Kürzel anlegen
-
-Kürzel wie `/rwe` stehen im Objekt `SHORTCUTS` in [vite.config.js](vite.config.js). Der Wert ist die Adresse, die die App selbst in die Adresszeile schreibt. Ein neues Kürzel entsteht also, indem man die gewünschte Palette einstellt und die Adresse ab `/?` kopiert:
-
-```js
-const SHORTCUTS = {
-  rwe: "/?fg=000000;+Black%0AFFFFFF;+White%0A…",
-};
-```
-
-Der Entwicklungsserver leitet das Kürzel direkt weiter. Beim Build entsteht für jedes Kürzel eine Weiterleitungsseite, z. B. `dist/rwe/index.html`.
-
 ---
 
 ## Tests
@@ -194,7 +204,7 @@ Die Tests laufen mit [Vitest](https://vitest.dev/) in zwei Umgebungen:
 | Umgebung | Dateien | Inhalt |
 |---|---|---|
 | Node | `tests/unit/` | Kontrastformel (darunter 100.000 zufällige Farbpaare gegen eine ungerundete Referenz), Vorschlagssuche, Adresse, Feedback-Link |
-| Browser | `tests/browser/` | Farbeingabe und alle Formate, Grid, Buttons, Ziehen, Tastatur, Meldungen, Adressleiste |
+| Browser | `tests/browser/` | Farbeingabe und alle Formate, Grid, Buttons, Ziehen, Tastatur, Meldungen, Adressleiste, Design und Sprache, Paletten, Export |
 
 Die Browser-Tests brauchen einen echten Browser, weil die Farbumrechnung Canvas und `CSS.supports` verwendet. **Lokal** nutzen sie das installierte Google Chrome. **In der Pipeline** lädt Playwright seinen eigenen Chromium.
 
@@ -202,7 +212,7 @@ Die Browser-Tests brauchen einen echten Browser, weil die Farbumrechnung Canvas 
 
 ## Veröffentlichung
 
-Jeder Push auf `main` startet [.github/workflows/deploy.yml](.github/workflows/deploy.yml):
+Jeder Push auf `master` startet [.github/workflows/deploy.yml](.github/workflows/deploy.yml):
 
 1. Abhängigkeiten installieren und Chromium für die Tests laden
 2. **Alle Tests ausführen.** Schlägt einer fehl, bleibt die bisherige Version online.
@@ -231,25 +241,40 @@ Fehlt eine Variable, bricht der Workflow ab, damit keine Platzhalter veröffentl
 ```
 ├── index.html                 Anwendung
 ├── impressum.html             Impressum und Datenschutzerklärung
-├── public/favicon.svg
+├── public/
+│   ├── favicon.svg
+│   └── theme.js               setzt das gespeicherte Design vor dem ersten Zeichnen
 ├── src/
-│   ├── main.js                Einstiegspunkt der Anwendung
-│   ├── pages/impressum.js     Einstiegspunkt des Impressums
-│   ├── styles/project.css     Farben, Abstände, Layout, helles und dunkles Design
+│   ├── pages/                 je HTML-Seite ein Einstiegspunkt
+│   │   ├── index.js           Anwendung
+│   │   ├── feedback.js        hält den Feedback-Link aktuell
+│   │   └── impressum.js       Impressum
+│   ├── styles/global.css      Farben, Abstände, Layout, helles und dunkles Design
 │   ├── color/                 reine Berechnungen, laufen ohne Browser
 │   │   ├── contrast.js        Kontrastformel und Stufen
 │   │   └── suggest.js         Vorschlagssuche in OKLCH
-│   ├── scripts/
+│   ├── export/                was die Export-Buttons erzeugen
+│   │   ├── formats.js         CSS, JSON und CSV
+│   │   └── grid-image.js      PNG
+│   ├── shared/                gemeinsame Hilfen der Komponenten
 │   │   ├── dom.js             kleine DOM-Hilfen
-│   │   ├── events.js          Ereignisse zwischen Formular und Grid
-│   │   └── feedback.js        Aufbau des Feedback-Links
+│   │   ├── events.js          Ereignisse zwischen den Komponenten
+│   │   ├── i18n.js            aktuelle Sprache, übersetzt die Seite
+│   │   ├── messages.js        alle Texte der Oberfläche auf Englisch und Deutsch
+│   │   ├── storage.js         Local Storage, auch wenn er gesperrt ist
+│   │   └── theme.js           hell, dunkel oder System
 │   └── components/
-│       ├── color_form/        <cg-color-form>: Eingabe, Filter, Kachelgröße
-│       │   ├── color_input.js Farbumrechnung, Zeilen lesen, prüfen und bearbeiten
-│       │   ├── line_messages.js  Hinweise zu ungültigen und doppelten Zeilen
-│       │   └── query.js       Zustand in die Adresse schreiben und daraus lesen
-│       ├── contrast_grid/     <cg-contrast-grid>: Grid, Buttons
+│       ├── color-form/        <cg-color-form>: Eingabe, Filter, Kachelgröße
+│       │   ├── color-lines.js Farbumrechnung, Zeilen lesen, prüfen und bearbeiten
+│       │   ├── line-messages.js  Hinweise zu ungültigen und doppelten Zeilen
+│       │   ├── url-state.js   Zustand in die Adresse schreiben und daraus lesen
+│       │   └── tile-size.js   Schieberegler und Zahlenfeld der Kachelgröße abgleichen
+│       ├── contrast-grid/     <cg-contrast-grid>: Grid, Buttons
 │       │   └── drag.js        Spalten und Zeilen per Ziehen verschieben
+│       ├── export/            <cg-export>: Export-Buttons
+│       ├── palettes/          <cg-palettes>: Paletten speichern, laden und teilen
+│       ├── shared-palette/    <cg-shared-palette>: Palette aus einem Link zum Speichern anbieten
+│       ├── preferences/       <cg-preferences>: Design und Sprache
 │       └── icon/              <cg-icon>: Icons aus Bootstrap Icons
 ├── tests/
 │   ├── unit/
@@ -258,7 +283,7 @@ Fehlt eine Variable, bricht der Workflow ab, damit keine Platzhalter veröffentl
 └── vitest.config.js           Testumgebungen
 ```
 
-Formular und Grid sind Web Components ohne Shadow DOM. Ihr Markup (`color_form.html`, `contrast_grid.html`) wird beim Build direkt in `index.html` geschrieben. So steht das Layout, bevor ein Skript läuft, und nichts verschiebt sich. Die Komponenten erwecken es nur zum Leben. Sie tauschen sich über Ereignisse aus, das Formular ist dabei die einzige Quelle der Wahrheit: Jede Änderung im Grid geht als Ereignis ans Formular, das den Text anpasst und das Grid neu zeichnen lässt.
+Einstellungen, Formular, Paletten, das Angebot für geteilte Paletten, Export und Grid sind Web Components ohne Shadow DOM. Ihr Markup (`preferences.html`, `color-form.html`, `palettes.html`, `shared-palette.html`, `export.html`, `contrast-grid.html`) wird beim Build direkt in `index.html` geschrieben. So steht das Layout, bevor ein Skript läuft, und nichts verschiebt sich. Die Komponenten erwecken es nur zum Leben. Sie tauschen sich über Ereignisse aus, das Formular ist dabei die einzige Quelle der Wahrheit: Jede Änderung im Grid geht als Ereignis ans Formular, das den Text anpasst und das Grid neu zeichnen lässt.
 
 Der Build ergänzt eine Content Security Policy als `<meta>`-Tag: Skripte, Styles und alles andere dürfen nur von der eigenen Seite kommen. Der Entwicklungsserver verzichtet darauf, weil er Styles inline einfügt.
 
@@ -279,4 +304,4 @@ Aktuelle Versionen von Chrome, Edge, Firefox und Safari. Ältere Browser können
 
 ## Danksagung
 
-Die OKLab-Umrechnung folgt [Björn Ottosson](https://bottosson.github.io/posts/oklab/). Die Icons stammen aus [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT-Lizenz).
+Die Icons stammen aus [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT-Lizenz).

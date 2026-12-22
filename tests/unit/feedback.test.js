@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { feedbackHref } from "../../src/scripts/feedback.js";
+import { feedbackHref } from "../../src/pages/feedback.js";
 
 describe("feedbackHref", () => {
   const page = "https://example.org/?fg=FF8000;+Orange%0A&hide=fail";

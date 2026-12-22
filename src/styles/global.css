@@ -1,7 +1,11 @@
 @import "../components/color-form/color-form.css";
 @import "../components/contrast-grid/contrast-grid.css";
+@import "../components/preferences/preferences.css";
+@import "../components/palettes/palettes.css";
+@import "../components/shared-palette/shared-palette.css";
+@import "../components/export/export.css";
 
-/* Only the interface follows the system theme; grid tiles always show the colors as entered. */
+/* Only the interface follows the theme; grid tiles always show the colors as entered. */
 :root {
     color-scheme: light dark;
 
@@ -41,6 +45,15 @@
     --cg-badge-pass: #CCCCCC;
     --cg-badge-large: #F5B800;
     --cg-badge-fail: #D00000;
+}
+
+/* Chosen in the sidebar; without the attribute the system decides. */
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
 }
 
 html,
@@ -90,7 +103,6 @@ cg-icon {
 .cg-skip-link {
     background: var(--cg-page);
     border-radius: var(--cg-radius);
-    box-shadow: 0 2px 6px rgb(0 0 0 / .3);
     left: var(--cg-space-xs);
     padding: var(--cg-space-xs) var(--cg-space-sm);
     position: absolute;
@@ -99,6 +111,8 @@ cg-icon {
     z-index: 10;
 
     &:focus {
+        /* Only here, as the shadow would show at the top edge while the link is hidden. */
+        box-shadow: 0 2px 6px rgb(0 0 0 / .3);
         transform: none;
     }
 }
@@ -160,6 +174,67 @@ cg-contrast-grid {
         align-items: center;
         display: inline-flex;
         min-height: 24px;
+    }
+}
+
+/* Narrow screens: title and preferences, then the grid, then everything else below it. */
+@media (max-width: 700px) {
+    .cg-app {
+        background: var(--cg-sidebar);
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        /* Has the Tab key follow the order on screen, where supported. */
+        reading-flow: flex-visual;
+    }
+
+    /* Its children become items of .cg-app, so that the grid can move in between. */
+    .cg-app__sidebar {
+        display: contents;
+    }
+
+    .cg-app__title,
+    cg-preferences,
+    cg-shared-palette {
+        order: -1;
+    }
+
+    .cg-app__title {
+        padding: var(--cg-space-sm) var(--cg-space-sm) 0;
+    }
+
+    .cg-preferences {
+        padding: var(--cg-space-sm);
+    }
+
+    .cg-shared-palette:has(.cg-shared-palette__text:not(:empty)) {
+        margin: 0 var(--cg-space-sm) var(--cg-space-sm);
+    }
+
+    .cg-app__results {
+        background: var(--cg-page);
+        box-shadow: none;
+        flex: none;
+        padding: var(--cg-space-sm) 0 var(--cg-space-sm) var(--cg-space-sm);
+    }
+
+    cg-color-form,
+    cg-palettes,
+    cg-export,
+    .cg-app__legal {
+        order: 1;
+    }
+
+    .cg-color-form,
+    .cg-palettes,
+    .cg-export,
+    .cg-app__legal {
+        padding-inline: var(--cg-space-sm);
+    }
+
+    .cg-color-form__use-separate-lists,
+    .cg-color-form__use-one-list {
+        white-space: normal;
     }
 }
 

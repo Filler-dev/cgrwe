@@ -1,8 +1,8 @@
-import { beforeAll, describe, expect, test } from "vitest";
-import { describeLineProblems } from "../../src/components/color_form/line_messages.js";
+import { beforeEach, describe, expect, test } from "vitest";
+import { describeLineProblems } from "../../src/components/color-form/line-messages.js";
 import { enterColors, mountApp, qs, textarea } from "./app.js";
 
-beforeAll(mountApp);
+beforeEach(mountApp);
 
 const asText = (parts) => parts.map((part) => (typeof part === "string" ? part : part.textContent)).join("");
 

@@ -11,8 +11,11 @@ function encode(text) {
 
 const encodeList = (text) => encode(text.replace(HEX_LINE, "$1"));
 
+const MAX_NAME_LENGTH = 60;
+
 // `background` is empty while one list serves both axes; `tileSize` is null at its default.
-export function toQuery({ background, foreground, tileSize, hidden }) {
+// `name` is only there for a shared palette.
+export function toQuery({ background, foreground, tileSize = null, hidden = [], name }) {
   const parts = [];
 
   if (background) {
@@ -25,9 +28,19 @@ export function toQuery({ background, foreground, tileSize, hidden }) {
   if (hidden.length > 0) {
     parts.push("hide=" + hidden.join(","));
   }
+  if (name) {
+    parts.push("name=" + encode(name));
+  }
 
   return "?" + parts.join("&");
 }
+
+// The same address without the name of a shared palette.
+export const withoutName = (url) => url.replace(/&name=[^&#]*/, "");
+
+// Anyone can write a link, so the name is kept to what the name field would accept.
+const cleanName = (name) =>
+  [...name.replace(/\s+/g, " ").trim()].slice(0, MAX_NAME_LENGTH).join("").trim() || null;
 
 // Missing values are null, so the form keeps its defaults.
 export function fromQuery(search) {
@@ -39,5 +52,6 @@ export function fromQuery(search) {
     foreground: list("fg"),
     tileSize: params.get("size"),
     hidden: params.get("hide")?.split(",") ?? [],
+    name: cleanName(params.get("name") ?? ""),
   };
 }

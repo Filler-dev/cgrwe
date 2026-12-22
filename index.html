@@ -11,20 +11,25 @@
     <meta property="og:title" content="Contrast Grid">
     <meta property="og:description" content="Every text color on every background, checked against WCAG 2.2.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="/theme.js"></script>
     <script type="module" src="/src/pages/index.js"></script>
 </head>
 <body>
-    <a class="cg-skip-link" href="#cg-results">Skip to contrast grid</a>
+    <a class="cg-skip-link" href="#cg-results" data-i18n="page.skip">Skip to contrast grid</a>
     <main class="cg-app">
         <div class="cg-app__sidebar">
             <h1 class="cg-app__title">Contrast Grid</h1>
+            <cg-preferences></cg-preferences>
+            <cg-shared-palette></cg-shared-palette>
             <cg-color-form></cg-color-form>
-            <nav class="cg-app__legal" aria-label="Contact and legal">
-                <a class="cg-app__feedback" href="mailto:%VITE_FEEDBACK_EMAIL%" data-address="%VITE_FEEDBACK_EMAIL%">Feedback &amp; bug reports</a>
+            <cg-palettes></cg-palettes>
+            <cg-export></cg-export>
+            <nav class="cg-app__legal" aria-label="Contact and legal" data-i18n-label="page.legal">
+                <a class="cg-app__feedback" href="mailto:%VITE_FEEDBACK_EMAIL%" data-address="%VITE_FEEDBACK_EMAIL%" data-i18n="page.feedback">Feedback &amp; bug reports</a>
                 <a href="impressum.html" lang="de">Impressum und Datenschutz</a>
             </nav>
         </div>
-        <section id="cg-results" class="cg-app__results" aria-label="Contrast grid" tabindex="-1">
+        <section id="cg-results" class="cg-app__results" aria-label="Contrast grid" data-i18n-label="page.grid" tabindex="-1">
             <cg-contrast-grid></cg-contrast-grid>
         </section>
     </main>

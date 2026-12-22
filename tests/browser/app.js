@@ -1,23 +1,36 @@
 import { vi } from "vitest";
-import "../../src/styles/project.css";
+import "../../src/styles/global.css";
 import "../../src/components/icon/icon.js";
-import "../../src/components/contrast_grid/contrast_grid.js";
-import "../../src/components/color_form/color_form.js";
-import colorForm from "../../src/components/color_form/color_form.html?raw";
-import contrastGrid from "../../src/components/contrast_grid/contrast_grid.html?raw";
+import "../../src/components/contrast-grid/contrast-grid.js";
+import "../../src/components/palettes/palettes.js";
+import "../../src/components/shared-palette/shared-palette.js";
+import "../../src/components/export/export.js";
+import "../../src/components/color-form/color-form.js";
+import "../../src/components/preferences/preferences.js";
+import { setLanguage } from "../../src/shared/i18n.js";
+import preferences from "../../src/components/preferences/preferences.html?raw";
+import palettes from "../../src/components/palettes/palettes.html?raw";
+import sharedPalette from "../../src/components/shared-palette/shared-palette.html?raw";
+import exportMarkup from "../../src/components/export/export.html?raw";
+import colorForm from "../../src/components/color-form/color-form.html?raw";
+import contrastGrid from "../../src/components/contrast-grid/contrast-grid.html?raw";
 
 export const qs = (selector, root = document) => root.querySelector(selector);
 export const qsa = (selector, root = document) => [...root.querySelectorAll(selector)];
 export const textarea = () => qs("#cg-color-form__foreground-colors");
 
-// Once per test file: each element registers document-wide listeners on connect.
+// Before each test, so no test depends on what an earlier one left behind.
+// Replacing the elements disconnects the old ones, which drops their listeners.
 export function mountApp() {
   // The form mirrors its state into the URL, which would navigate the test frame.
-  vi.spyOn(history, "replaceState").mockImplementation(() => {});
+  if (!vi.isMockFunction(history.replaceState)) {
+    vi.spyOn(history, "replaceState").mockImplementation(() => {});
+  }
 
   // As in the built page, where the markup is written in before the scripts run.
   document.body.innerHTML =
-    `<cg-color-form>${colorForm}</cg-color-form><cg-contrast-grid>${contrastGrid}</cg-contrast-grid>`;
+    `<cg-preferences>${preferences}</cg-preferences><cg-shared-palette>${sharedPalette}</cg-shared-palette><cg-color-form>${colorForm}</cg-color-form><cg-palettes>${palettes}</cg-palettes><cg-export>${exportMarkup}</cg-export><cg-contrast-grid>${contrastGrid}</cg-contrast-grid>`;
+  setLanguage("en");
   qs("cg-color-form").start();
 }
 

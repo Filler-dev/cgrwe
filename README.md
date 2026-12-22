@@ -4,7 +4,7 @@
 
 Checks any number of text and background color combinations at a glance against the contrast requirements of **WCAG 2.2**. Every color is paired with every other. Each tile shows the contrast ratio and the level it reaches, and on request the closest color that would do better.
 
-The tool is meant for the desktop, runs entirely in the browser and has no runtime dependencies.
+The tool is built for the desktop first, runs entirely in the browser and has no runtime dependencies.
 
 ---
 
@@ -97,9 +97,27 @@ With a shared list ("Your colors"), an action moves or removes the color in its 
 
 ### Sharing and coming back
 
-- **The full state lives in the address:** colors, labels, separate lists, tile size and hidden levels. A copied address opens the grid exactly the same for anyone else.
+- **The full state lives in the address:** colors, labels, separate lists, tile size and hidden levels. "Copy link" next to "Your colors" copies it, never with the name of a palette, and it opens the grid exactly the same for anyone else.
 - **Back leaves the page, Forward returns to the latest state.** Edits add no entries to the browser history.
-- **Shortcuts** for frequently used palettes, e.g. `/rwe` (see [Adding shortcuts](#adding-shortcuts)).
+
+### Your palettes
+
+Enter a name and save the current colors, labels and separate lists included. Saved palettes can be loaded, renamed and deleted; saving under the same name updates a palette. Loading, updating and deleting can be undone right afterwards.
+
+Palettes are kept in the local storage of this browser only. They are gone once its data is cleared; a link or a bookmark lasts longer.
+
+The link icon next to a palette copies a link with its colors and name. Whoever opens it sees the grid at once and is offered to save the palette; nothing is stored without a click. If the name is taken, the palette is saved as "Name 2". There is no offer if the same colors are already saved, and it goes away once the colors are edited. The name then leaves the address, as it does after saving. The recipient gets a copy: later changes to your palette do not reach them.
+
+### Export
+
+The buttons at the bottom of the sidebar download what the grid shows. JSON, CSV and PNG leave out hidden levels.
+
+| Format | Content |
+|---|---|
+| CSS | every color as a variable, named after its label: `--color-dark-gray: #404040;` |
+| JSON | both color lists and all combinations with ratio and level |
+| CSV | one line per combination, for Excel and the like; in German with semicolons and decimal commas |
+| PNG | the whole grid as an image, in the current theme |
 
 ### Feedback
 
@@ -107,7 +125,10 @@ With a shared list ("Your colors"), an action moves or removes the color in its 
 
 ### Appearance
 
-- **Light and dark scheme** follow the operating system setting automatically. In both, the tiles show the colors unchanged.
+- **Light, dark or system:** The switch at the top of the sidebar sets the scheme. "System" is the default and follows the operating system. The tiles always show the colors unchanged.
+- **German or English:** The first visit uses the browser's language, and English if it is neither. The level names stay the same in both languages; German writes ratios with a decimal comma. The imprint is in German only.
+- **Both choices are kept** in the browser's local storage. They are not part of the address, so a shared link opens in the recipient's own settings.
+- **Narrow screens:** Up to 700 px the grid moves above the settings, so a shared link is readable on a phone. There, a first tap on a color or tile reveals its buttons.
 - **System font:** no fonts are loaded.
 
 ### Accessibility
@@ -138,6 +159,7 @@ The sRGB channels are linearized with the 0.04045 threshold of WCAG 2.2. The res
 | `bg` | background colors (rows), only with separate lists | `FFFFFF%0AF2F2F2` |
 | `size` | tile size in px (45–300), only if not 80 | `120` |
 | `hide` | hidden levels, comma-separated, only if any are hidden | `large,fail` |
+| `name` | name of a shared palette, until it is saved or its colors are edited | `My+brand` |
 
 The color lists hold the text of the input fields, one color per line. To keep the address short and readable, the `#` of a hex color at the start of a line is left out and restored on load. `;`, `,` and spaces (as `+`) stay unencoded.
 
@@ -168,18 +190,6 @@ VITE_FEEDBACK_EMAIL=[Feedback-Adresse]
 
 Vite reads `.env` only on start, so restart the development server after a change.
 
-### Adding shortcuts
-
-Shortcuts such as `/rwe` live in the `SHORTCUTS` object in [vite.config.js](vite.config.js). The value is the address the app itself writes to the address bar, so a new shortcut is made by setting up the palette and copying the address from `/?` onwards:
-
-```js
-const SHORTCUTS = {
-  rwe: "/?fg=000000;+Black%0AFFFFFF;+White%0A…",
-};
-```
-
-The development server redirects a shortcut directly. The build emits a redirect page for each one, e.g. `dist/rwe/index.html`.
-
 ---
 
 ## Tests
@@ -194,7 +204,7 @@ The tests run with [Vitest](https://vitest.dev/) in two environments:
 | Environment | Files | Coverage |
 |---|---|---|
 | Node | `tests/unit/` | contrast formula (including 100,000 random color pairs against an unrounded reference), suggestion search, address, feedback link |
-| Browser | `tests/browser/` | color input and every format, grid, buttons, dragging, keyboard, messages, address bar |
+| Browser | `tests/browser/` | color input and every format, grid, buttons, dragging, keyboard, messages, address bar, theme and language, palettes, export |
 
 The browser tests need a real browser, as color conversion relies on canvas and `CSS.supports`. **Locally** they use the installed Google Chrome. **In the pipeline** Playwright downloads its own Chromium.
 
@@ -202,7 +212,7 @@ The browser tests need a real browser, as color conversion relies on canvas and 
 
 ## Deployment
 
-Every push to `main` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml):
+Every push to `master` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml):
 
 1. Install dependencies and fetch Chromium for the tests
 2. **Run all tests.** If one fails, the previous version stays online.
@@ -231,25 +241,40 @@ If a variable is missing, the workflow stops, so no placeholders go live.
 ```
 ├── index.html                 the app
 ├── impressum.html             imprint (Impressum) and privacy policy, in German
-├── public/favicon.svg
+├── public/
+│   ├── favicon.svg
+│   └── theme.js               applies the saved theme before the first paint
 ├── src/
-│   ├── main.js                entry point of the app
-│   ├── pages/impressum.js     entry point of the imprint
-│   ├── styles/project.css     colors, spacing, layout, light and dark scheme
+│   ├── pages/                 one entry point per HTML page
+│   │   ├── index.js           the app
+│   │   ├── feedback.js        keeps the feedback link current
+│   │   └── impressum.js       the imprint
+│   ├── styles/global.css      colors, spacing, layout, light and dark scheme
 │   ├── color/                 pure calculations, run without a browser
 │   │   ├── contrast.js        contrast formula and levels
 │   │   └── suggest.js         suggestion search in OKLCH
-│   ├── scripts/
+│   ├── export/                what the export buttons create
+│   │   ├── formats.js         CSS, JSON and CSV
+│   │   └── grid-image.js      PNG
+│   ├── shared/                helpers the components share
 │   │   ├── dom.js             small DOM helpers
-│   │   ├── events.js          events between form and grid
-│   │   └── feedback.js        builds the feedback link
+│   │   ├── events.js          events between the components
+│   │   ├── i18n.js            current language, translates the page
+│   │   ├── messages.js        all interface texts in English and German
+│   │   ├── storage.js         local storage, tolerates being blocked
+│   │   └── theme.js           light, dark or system
 │   └── components/
-│       ├── color_form/        <cg-color-form>: input, filters, tile size
-│       │   ├── color_input.js color conversion, reading, checking and editing lines
-│       │   ├── line_messages.js  hints for invalid and repeated lines
-│       │   └── query.js       writes the state to the address and reads it back
-│       ├── contrast_grid/     <cg-contrast-grid>: grid, buttons
+│       ├── color-form/        <cg-color-form>: input, filters, tile size
+│       │   ├── color-lines.js color conversion, reading, checking and editing lines
+│       │   ├── line-messages.js  hints for invalid and repeated lines
+│       │   ├── url-state.js   writes the state to the address and reads it back
+│       │   └── tile-size.js   keeps the tile size slider and number field in step
+│       ├── contrast-grid/     <cg-contrast-grid>: grid, buttons
 │       │   └── drag.js        moving columns and rows by dragging
+│       ├── export/            <cg-export>: export buttons
+│       ├── palettes/          <cg-palettes>: saving, loading and sharing palettes
+│       ├── shared-palette/    <cg-shared-palette>: offer to save a palette from a link
+│       ├── preferences/       <cg-preferences>: theme and language
 │       └── icon/              <cg-icon>: icons from Bootstrap Icons
 ├── tests/
 │   ├── unit/
@@ -258,7 +283,7 @@ If a variable is missing, the workflow stops, so no placeholders go live.
 └── vitest.config.js           test environments
 ```
 
-Form and grid are web components without shadow DOM. Their markup (`color_form.html`, `contrast_grid.html`) is written into `index.html` when the page is built, so the layout is final before any script runs and nothing shifts. The components only bring it to life. They talk through events, with the form as the single source of truth: every change made in the grid goes to the form as an event, the form updates its text and has the grid redrawn.
+Preferences, form, palettes, the offer for a shared one, export and grid are web components without shadow DOM. Their markup (`preferences.html`, `color-form.html`, `palettes.html`, `shared-palette.html`, `export.html`, `contrast-grid.html`) is written into `index.html` when the page is built, so the layout is final before any script runs and nothing shifts. The components only bring it to life. They talk through events, with the form as the single source of truth: every change made in the grid goes to the form as an event, the form updates its text and has the grid redrawn.
 
 The build adds a Content Security Policy as a `<meta>` tag: scripts, styles and everything else may only come from the site itself. The development server goes without, as it injects styles inline.
 
@@ -279,4 +304,4 @@ Current versions of Chrome, Edge, Firefox and Safari. Older browsers cannot rend
 
 ## Acknowledgements
 
-The OKLab conversion follows [Björn Ottosson](https://bottosson.github.io/posts/oklab/). The icons come from [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT license).
+The icons come from [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT license).

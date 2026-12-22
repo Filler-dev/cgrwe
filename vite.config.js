@@ -7,7 +7,11 @@ const root = dirname(fileURLToPath(import.meta.url));
 
 // Written into the page rather than by script, so the layout is final before any script runs.
 const COMPONENT_MARKUP = {
+  "cg-preferences": resolve(root, "src/components/preferences/preferences.html"),
   "cg-color-form": resolve(root, "src/components/color-form/color-form.html"),
+  "cg-shared-palette": resolve(root, "src/components/shared-palette/shared-palette.html"),
+  "cg-palettes": resolve(root, "src/components/palettes/palettes.html"),
+  "cg-export": resolve(root, "src/components/export/export.html"),
   "cg-contrast-grid": resolve(root, "src/components/contrast-grid/contrast-grid.html"),
 };
 

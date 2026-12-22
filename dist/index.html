@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;none&#39;">
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contrast Grid</title>
+    <meta name="description" content="Every text color on every background, checked against WCAG 2.2. See contrast ratios and levels at a glance and get the closest color that passes.">
+    <link rel="canonical" href="https://contrastgrid.de/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://contrastgrid.de/">
+    <meta property="og:title" content="Contrast Grid">
+    <meta property="og:description" content="Every text color on every background, checked against WCAG 2.2.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="./theme.js"></script>
+  <script type="module" crossorigin src="./assets/main-e3ggLRwe.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/global-MWwpBSM3.js">
+  <link rel="stylesheet" crossorigin href="./assets/global-C6DD-uic.css">
+</head>
+<body>
+    <a class="cg-skip-link" href="#cg-results" data-i18n="page.skip">Skip to contrast grid</a>
+    <main class="cg-app">
+        <div class="cg-app__sidebar">
+            <h1 class="cg-app__title">Contrast Grid</h1>
+            <cg-preferences><div class="cg-preferences">
+    <fieldset class="cg-preferences__group">
+        <legend class="cg-preferences__legend" data-i18n="preferences.theme">Theme</legend>
+        <label class="cg-preferences__option">
+            <input class="cg-preferences__input" type="radio" name="cg-theme" value="light" autocomplete="off">
+            <span class="cg-preferences__name" data-i18n="preferences.light">Light</span>
+            <cg-icon name="sun"></cg-icon>
+        </label>
+        <label class="cg-preferences__option">
+            <input class="cg-preferences__input" type="radio" name="cg-theme" value="dark" autocomplete="off">
+            <span class="cg-preferences__name" data-i18n="preferences.dark">Dark</span>
+            <cg-icon name="moon"></cg-icon>
+        </label>
+        <label class="cg-preferences__option">
+            <input class="cg-preferences__input" type="radio" name="cg-theme" value="system" autocomplete="off" checked>
+            <span class="cg-preferences__name" data-i18n="preferences.system">System</span>
+            <cg-icon name="display"></cg-icon>
+        </label>
+    </fieldset>
+    <fieldset class="cg-preferences__group">
+        <legend class="cg-preferences__legend" data-i18n="preferences.language">Language</legend>
+        <label class="cg-preferences__option">
+            <input class="cg-preferences__input" type="radio" name="cg-language" value="de" autocomplete="off">
+            <span class="cg-preferences__name" lang="de">Deutsch</span>
+            <span aria-hidden="true">DE</span>
+        </label>
+        <label class="cg-preferences__option">
+            <input class="cg-preferences__input" type="radio" name="cg-language" value="en" autocomplete="off" checked>
+            <span class="cg-preferences__name" lang="en">English</span>
+            <span aria-hidden="true">EN</span>
+        </label>
+    </fieldset>
+</div>
+</cg-preferences>
+            <cg-shared-palette><div class="cg-shared-palette">
+    <p class="cg-shared-palette__text" role="status" tabindex="-1"></p>
+    <button type="button" class="cg-shared-palette__save" hidden></button>
+</div>
+</cg-shared-palette>
+            <cg-color-form><form class="cg-color-form">
+    <p class="cg-color-form__copy" data-i18n="form.intro">Every text color on every background, checked against WCAG 2.2.</p>
+    <p class="cg-color-form__copy" data-i18n="form.help">Paste your palette, one color per line, in any CSS format. Give a color a name after a semicolon.</p>
+    <div class="cg-color-form__colors-header">
+        <h2 class="cg-color-form__colors-title" data-i18n="form.colors">Your colors</h2>
+        <button type="button" class="cg-color-form__copy-link">
+            <cg-icon name="link" class="cg-color-form__copy-link-icon"></cg-icon>
+            <span class="cg-color-form__copy-link-text" data-i18n="form.copyLink">Copy link</span>
+        </button>
+    </div>
+    <p class="cg-color-form__link-status" role="status"></p>
+    <div class="cg-color-form__field-wrapper cg-color-form__field-wrapper--background-colors">
+        <label for="cg-color-form__background-colors" class="cg-color-form__label" data-i18n="form.backgrounds">Backgrounds (rows)</label>
+        <textarea id="cg-color-form__background-colors" class="cg-color-form__textarea" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="#FF8000; Orange" aria-describedby="cg-color-form__background-colors-error"></textarea>
+        <p id="cg-color-form__background-colors-error" class="cg-color-form__error" aria-live="polite"></p>
+        <button type="button" class="cg-color-form__eyedropper" data-target="cg-color-form__background-colors" hidden>
+            <cg-icon name="eyedropper" class="cg-color-form__eyedropper-icon"></cg-icon>
+            <span data-i18n="form.eyedropper">Pick a color from the screen</span>
+        </button>
+        <button type="button" class="cg-color-form__swap">
+            <cg-icon name="swap" class="cg-color-form__swap-icon"></cg-icon>
+            <span data-i18n="form.swap">Swap text and backgrounds</span>
+        </button>
+    </div>
+    <div class="cg-color-form__field-wrapper">
+        <label for="cg-color-form__foreground-colors" class="cg-color-form__label cg-color-form__foreground-label">
+            <span class="cg-color-form__one-list-label" data-i18n="form.colors">Your colors</span>
+            <span class="cg-color-form__separate-lists-label" data-i18n="form.textColors">Text colors (columns)</span>
+        </label>
+        <textarea id="cg-color-form__foreground-colors" class="cg-color-form__textarea" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="#FF8000; Orange" aria-describedby="cg-color-form__foreground-colors-error">
+#FFFFFF; White
+#BFBFBF; Light Gray
+#767676; Gray
+#404040; Dark Gray
+#000000; Black
+#FFBF00; Yellow Orange
+#FF8000; Orange
+#FF4000; Red Orange
+</textarea>
+        <p id="cg-color-form__foreground-colors-error" class="cg-color-form__error" aria-live="polite"></p>
+        <button type="button" class="cg-color-form__eyedropper" data-target="cg-color-form__foreground-colors" hidden>
+            <cg-icon name="eyedropper" class="cg-color-form__eyedropper-icon"></cg-icon>
+            <span data-i18n="form.eyedropper">Pick a color from the screen</span>
+        </button>
+        <div class="cg-color-form__mode">
+            <a href="#" class="cg-color-form__use-separate-lists" data-i18n="form.separateLists">Use separate lists for text and backgrounds</a>
+            <a href="#" class="cg-color-form__use-one-list" data-i18n="form.oneList">Use one list for both</a>
+        </div>
+    </div>
+
+    <div class="cg-color-form__field-wrapper">
+        <label class="cg-color-form__label" for="cg-color-form__tile-size-number" data-i18n="form.tileSize">Tile size</label>
+        <div class="cg-color-form__range-group">
+            <input type="range" id="cg-color-form__tile-size" class="cg-color-form__range" min="45" max="300" step="1" value="80" autocomplete="off" aria-label="Tile size slider" data-i18n-label="form.tileSizeSlider">
+            <input type="number" id="cg-color-form__tile-size-number" class="cg-color-form__number" min="45" max="300" step="1" value="80" autocomplete="off">
+            <span class="cg-color-form__unit">px</span>
+        </div>
+    </div>
+
+    <fieldset class="cg-color-form__field-wrapper cg-color-form__fieldset">
+        <legend class="cg-color-form__label" data-i18n="form.levels">Show levels</legend>
+
+        <div class="cg-color-form__levels">
+            <label class="cg-color-form__level">
+                <input class="cg-color-form__level-toggle" type="checkbox" id="cg-color-form__show-contrast--aaa" data-level="aaa" checked>
+                <span class="cg-contrast-grid__level-badge">AAA</span>
+                <span data-i18n="form.levelAaa">7:1 or more</span>
+            </label>
+            <label class="cg-color-form__level">
+                <input class="cg-color-form__level-toggle" type="checkbox" id="cg-color-form__show-contrast--aa" data-level="aa" checked>
+                <span class="cg-contrast-grid__level-badge">AA</span>
+                <span data-i18n="form.levelAa">4.5:1 or more</span>
+            </label>
+            <label class="cg-color-form__level">
+                <input class="cg-color-form__level-toggle" type="checkbox" id="cg-color-form__show-contrast--large" data-level="large" checked>
+                <span class="cg-contrast-grid__level-badge cg-contrast-grid__level-badge--large">Large</span>
+                <span data-i18n="form.levelLarge">3:1 or more (Large Text &amp; UI Components)</span>
+            </label>
+            <label class="cg-color-form__level">
+                <input class="cg-color-form__level-toggle" type="checkbox" id="cg-color-form__show-contrast--fail" data-level="fail" checked>
+                <span class="cg-contrast-grid__level-badge cg-contrast-grid__level-badge--fail">Fail</span>
+                <span data-i18n="form.levelFail">below 3:1</span>
+            </label>
+        </div>
+        <a class="cg-color-form__levels-link" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" data-i18n="form.aboutContrast">About WCAG 2.2 contrast</a>
+    </fieldset>
+</form>
+</cg-color-form>
+            <cg-palettes><div class="cg-palettes" role="group" aria-labelledby="cg-palettes__title">
+    <h2 id="cg-palettes__title" class="cg-palettes__title" tabindex="-1" data-i18n="palettes.title">Your palettes</h2>
+    <form class="cg-palettes__form">
+        <input type="text" class="cg-palettes__field cg-palettes__name" maxlength="60" autocomplete="off" aria-label="Palette name" data-i18n-label="palettes.name">
+        <button type="submit" class="cg-palettes__save" data-i18n="palettes.save">Save</button>
+    </form>
+    <div class="cg-palettes__message">
+        <span class="cg-palettes__status" role="status"></span>
+        <button type="button" class="cg-palettes__undo" data-i18n="palettes.undo" hidden>Undo</button>
+    </div>
+    <ul class="cg-palettes__list" hidden></ul>
+</div>
+
+<template class="cg-palettes__item-template">
+    <li class="cg-palettes__item">
+        <button type="button" class="cg-palettes__load"></button>
+        <button type="button" class="cg-palettes__action cg-palettes__share">
+            <cg-icon name="link"></cg-icon>
+        </button>
+        <button type="button" class="cg-palettes__action cg-palettes__rename">
+            <cg-icon name="rename"></cg-icon>
+        </button>
+        <button type="button" class="cg-palettes__action cg-palettes__remove">
+            <cg-icon name="delete"></cg-icon>
+        </button>
+    </li>
+</template>
+</cg-palettes>
+            <cg-export><div class="cg-export" role="group" aria-labelledby="cg-export__title">
+    <h2 id="cg-export__title" class="cg-export__title" data-i18n="export.title">Export</h2>
+    <div class="cg-export__buttons">
+        <button type="button" class="cg-export__button" data-format="css" data-i18n-label="export.css" data-i18n-title>CSS</button>
+        <button type="button" class="cg-export__button" data-format="json" data-i18n-label="export.json" data-i18n-title>JSON</button>
+        <button type="button" class="cg-export__button" data-format="csv" data-i18n-label="export.csv" data-i18n-title>CSV</button>
+        <button type="button" class="cg-export__button" data-format="png" data-i18n-label="export.png" data-i18n-title>PNG</button>
+    </div>
+    <p class="cg-export__error" role="status"></p>
+</div>
+</cg-export>
+            <nav class="cg-app__legal" aria-label="Contact and legal" data-i18n-label="page.legal">
+                <a class="cg-app__feedback" href="mailto:[Feedback-Adresse]" data-address="[Feedback-Adresse]" data-i18n="page.feedback">Feedback &amp; bug reports</a>
+                <a href="impressum.html" lang="de">Impressum und Datenschutz</a>
+            </nav>
+        </div>
+        <section id="cg-results" class="cg-app__results" aria-label="Contrast grid" data-i18n-label="page.grid" tabindex="-1">
+            <cg-contrast-grid><div class="cg-contrast-grid">
+    <table class="cg-contrast-grid__table">
+        <thead>
+            <tr class="cg-contrast-grid__foreground-key">
+                <th>
+                    <div class="cg-contrast-grid__corner">
+                        <span class="cg-contrast-grid__corner-background" data-i18n="grid.background">Background</span>
+                        <span data-i18n="grid.text">Text</span>
+                    </div>
+                </th>
+            </tr>
+        </thead>
+        <tbody class="cg-contrast-grid__content"></tbody>
+    </table>
+</div>
+<p class="cg-contrast-grid__status" role="status"></p>
+
+<template class="cg-contrast-grid__foreground-key-cell-template">
+    <th class="cg-contrast-grid__foreground-key-cell">
+        <div class="cg-contrast-grid__key-swatch cg-contrast-grid__key-swatch--foreground">
+            <div class="cg-contrast-grid__key-swatch-label">
+                <div class="cg-contrast-grid__key-swatch-label-text"></div>
+                <div class="cg-contrast-grid__key-swatch-label-hex"></div>
+            </div>
+            <div class="cg-contrast-grid__key-swatch-controls">
+                <button type="button" class="cg-contrast-grid__key-swatch-action cg-contrast-grid__key-swatch-copy">
+                    <cg-icon name="copy" class="cg-contrast-grid__key-swatch-copy-icon"></cg-icon>
+                    <cg-icon name="check" class="cg-contrast-grid__key-swatch-copied-icon"></cg-icon>
+                </button>
+                <button type="button" class="cg-contrast-grid__key-swatch-action cg-contrast-grid__key-swatch-remove">
+                    <cg-icon name="close"></cg-icon>
+                </button>
+                <span class="cg-contrast-grid__key-swatch-drag-handle cg-contrast-grid__key-swatch-drag-handle--column">
+                    <cg-icon name="grip-horizontal"></cg-icon>
+                </span>
+            </div>
+            <div class="cg-contrast-grid__key-swatch-controls cg-contrast-grid__key-swatch-controls--bottom">
+                <button type="button" class="cg-contrast-grid__key-swatch-action cg-contrast-grid__key-swatch-move" data-direction="left">
+                    <cg-icon name="chevron-left"></cg-icon>
+                </button>
+                <button type="button" class="cg-contrast-grid__key-swatch-action cg-contrast-grid__key-swatch-move" data-direction="right">
+                    <cg-icon name="chevron-right"></cg-icon>
+                </button>
+            </div>
+        </div>
+    </th>
+</template>
+
+<template class="cg-contrast-grid__content-row-template">
+    <tr class="cg-contrast-grid__content-row">
+        <th class="cg-contrast-grid__background-key-cell">
+            <div class="cg-contrast-grid__key-swatch cg-contrast-grid__key-swatch--background">
+                <div class="cg-contrast-grid__key-swatch-label">
+                    <div class="cg-contrast-grid__key-swatch-label-text"></div>
+                    <div class="cg-contrast-grid__key-swatch-label-hex"></div>
+                </div>
+                <div class="cg-contrast-grid__key-swatch-controls">
+                    <button type="button" class="cg-contrast-grid__key-swatch-action cg-contrast-grid__key-swatch-move" data-direction="up">
+                        <cg-icon name="chevron-up"></cg-icon>
+                    </button>
+                    <button type="button" class="cg-contrast-grid__key-swatch-action cg-contrast-grid__key-swatch-move" data-direction="down">
+                        <cg-icon name="chevron-down"></cg-icon>
+                    </button>
+                    <button type="button" class="cg-contrast-grid__key-swatch-action cg-contrast-grid__key-swatch-copy">
+                        <cg-icon name="copy" class="cg-contrast-grid__key-swatch-copy-icon"></cg-icon>
+                        <cg-icon name="check" class="cg-contrast-grid__key-swatch-copied-icon"></cg-icon>
+                    </button>
+                    <button type="button" class="cg-contrast-grid__key-swatch-action cg-contrast-grid__key-swatch-remove">
+                        <cg-icon name="close"></cg-icon>
+                    </button>
+                    <span class="cg-contrast-grid__key-swatch-drag-handle cg-contrast-grid__key-swatch-drag-handle--row">
+                        <cg-icon name="grip"></cg-icon>
+                    </span>
+                </div>
+            </div>
+        </th>
+    </tr>
+</template>
+
+<template class="cg-contrast-grid__content-cell-template">
+    <td>
+        <div class="cg-contrast-grid__tile">
+            <button type="button" class="cg-contrast-grid__suggest">
+                <cg-icon name="suggest"></cg-icon>
+            </button>
+            <span class="cg-contrast-grid__tile-text">Text</span>
+            <div class="cg-contrast-grid__tile-stats">
+                <span class="cg-contrast-grid__level-badge"></span>
+                <span class="cg-contrast-grid__contrast-ratio"></span>
+            </div>
+        </div>
+    </td>
+</template>
+</cg-contrast-grid>
+        </section>
+    </main>
+</body>
+</html>

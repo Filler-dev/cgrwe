@@ -1,0 +1,49 @@
+.cg-export {
+    padding: 0 var(--cg-space-md) var(--cg-space-md);
+}
+
+.cg-export__title {
+    font-size: var(--cg-font-size);
+    font-weight: bold;
+    margin: 0 0 var(--cg-space-sm);
+}
+
+.cg-export__buttons {
+    display: grid;
+    gap: var(--cg-space-xs);
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.cg-export__button {
+    background: var(--cg-page);
+    border: solid 1px var(--cg-border);
+    border-radius: var(--cg-radius);
+    color: var(--cg-link);
+    cursor: pointer;
+    font-family: var(--cg-font);
+    font-size: var(--cg-font-size-sm);
+    min-height: 30px;
+    padding: 0;
+
+    &:hover {
+        border-color: currentColor;
+        color: var(--cg-link-hover);
+    }
+
+    &:disabled {
+        border-color: var(--cg-rule);
+        color: var(--cg-muted);
+        cursor: not-allowed;
+    }
+}
+
+.cg-export__error {
+    color: var(--cg-error);
+    font-size: var(--cg-font-size-sm);
+    margin: var(--cg-space-xs) 0 0;
+
+    /* Kept in the page while empty, so screen readers announce it once it fills. */
+    &:empty {
+        margin: 0;
+    }
+}

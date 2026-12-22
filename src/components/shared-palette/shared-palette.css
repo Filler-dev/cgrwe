@@ -1,0 +1,43 @@
+/* The status stays in the page while empty, so screen readers announce it once it fills. */
+.cg-shared-palette:has(.cg-shared-palette__text:not(:empty)) {
+    background: var(--cg-page);
+    border: solid 1px var(--cg-border);
+    border-radius: var(--cg-radius);
+    font-size: var(--cg-font-size-sm);
+    margin: var(--cg-space-sm) var(--cg-space-md) 0;
+    padding: var(--cg-space-xs);
+}
+
+.cg-shared-palette__text {
+    margin: 0;
+    /* A long name must not widen the sidebar, which sizes to its content. */
+    overflow-wrap: anywhere;
+
+    &[data-error] {
+        color: var(--cg-error);
+    }
+
+    /* Only takes the focus when the button that had it is gone. */
+    &:focus {
+        outline: none;
+    }
+}
+
+.cg-shared-palette__save {
+    background: var(--cg-page);
+    border: solid 1px var(--cg-border);
+    border-radius: var(--cg-radius);
+    color: var(--cg-link);
+    cursor: pointer;
+    font-family: var(--cg-font);
+    font-size: var(--cg-font-size-sm);
+    margin-top: var(--cg-space-xs);
+    min-height: 30px;
+    overflow-wrap: anywhere;
+    padding: 2px var(--cg-space-sm);
+
+    &:hover {
+        border-color: currentColor;
+        color: var(--cg-link-hover);
+    }
+}

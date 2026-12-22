@@ -2,9 +2,12 @@ import { LEVELS } from "../../color/contrast.js";
 import { qs, qsa, debounce } from "../../shared/dom.js";
 import { EVENTS, emit, on } from "../../shared/events.js";
 import { appendColorLine, findDuplicateLines, findInvalidLines, insertLineAfterColor, parseColorInput, removeColorLines, reorderColorLines} from "./color-lines.js";
+import { t } from "../../shared/i18n.js";
 import { describeLineProblems } from "./line-messages.js";
-import { fromQuery, toQuery } from "./url-state.js";
+import { fromQuery, toQuery, withoutName } from "./url-state.js";
 import { TileSize } from "./tile-size.js";
+
+const COPIED_FEEDBACK_MS = 1500;
 
 // Stripped before a new level is appended, so labels never read "Orange (Large) (AA)".
 const LEVEL_SUFFIX = new RegExp(`\\s*\\((${LEVELS.map((level) => level.name).join("|")})\\)$`);
@@ -18,6 +21,9 @@ class ColorFormElement extends HTMLElement {
   #backgroundColors = [];
   // The text colors of the separate lists, restored when switching back to them.
   #savedForeground;
+  // The palette the page was opened with from a link, until its colors are edited.
+  #shared = null;
+  #copiedTimer;
   #listeners;
   #broadcastColorsSoon = debounce(() => this.#broadcastColors(), 500);
   // Dragging the slider fires continuously, so keep the history write off the hot path.
@@ -48,6 +54,7 @@ class ColorFormElement extends HTMLElement {
     this.#listeners.abort();
     this.#broadcastColorsSoon.cancel();
     this.#updateUrlSoon.cancel();
+    clearTimeout(this.#copiedTimer);
   }
 
   // Called once every component is upgraded, so the grid is already listening.
@@ -56,6 +63,9 @@ class ColorFormElement extends HTMLElement {
     this.#broadcastHiddenLevels();
     this.#broadcastColors();
     emit(EVENTS.tileSizeChanged, this.#tileSize.size);
+    if (this.#shared && this.#foregroundColors.length > 0) {
+      emit(EVENTS.paletteShared, this.#shared);
+    }
   }
 
   // Writes an edit still waiting for its debounce, for anything that reads the address now.
@@ -78,6 +88,19 @@ class ColorFormElement extends HTMLElement {
     options);
     on(EVENTS.foregroundSorted, (order) => this.#sortForeground(order), options);
     on(EVENTS.backgroundSorted, (order) => this.#sortBackground(order), options);
+
+    on(EVENTS.applyPalette, (palette) => this.#applyPalette(palette), options);
+    on(EVENTS.flushEdits, () => this.#flushEdits(), options);
+    on(EVENTS.sharedPaletteKept, () => {
+      this.#shared = null;
+      this.#updateUrl();
+    }, options);
+    on(EVENTS.languageChanged, () => {
+      this.#showAllLineProblems();
+      this.#showLinkStatus("");
+    }, options);
+
+    qs(".cg-color-form__copy-link", this).addEventListener("click", () => this.#copyLink(), options);
 
     qsa(
       ".cg-color-form__use-separate-lists, .cg-color-form__use-one-list",
@@ -116,6 +139,35 @@ class ColorFormElement extends HTMLElement {
     });
   }
 
+  #flushEdits() {
+    this.#broadcastColorsSoon.cancel();
+    this.#broadcastColors();
+  }
+
+  // The current colors only: a palette is shared from the list of palettes.
+  async #copyLink() {
+    this.#flushEdits();
+
+    try {
+      await navigator.clipboard.writeText(withoutName(location.href));
+    } catch {
+      this.#showLinkStatus(t("form.linkFailed"), { error: true });
+      return;
+    }
+
+    this.#showLinkStatus(t("form.linkCopied"));
+    this.#copiedTimer = setTimeout(() => this.#showLinkStatus(""), COPIED_FEEDBACK_MS);
+  }
+
+  #showLinkStatus(message, { error = false } = {}) {
+    clearTimeout(this.#copiedTimer);
+    const status = qs(".cg-color-form__link-status", this);
+    status.textContent = message;
+    status.toggleAttribute("data-error", error);
+    qs(".cg-color-form__copy-link-text", this).textContent =
+      message && !error ? message : t("form.copyLink");
+  }
+
   async #pickFromScreen(button) {
     let picked;
 
@@ -143,12 +195,15 @@ class ColorFormElement extends HTMLElement {
     return {
       foregroundColors: this.#foregroundColors,
       backgroundColors: this.#backgroundColors,
+      text: {
+        foreground: this.#foregroundInput.value,
+        background: this.#backgroundInput.value,
+      },
     };
   }
 
   #broadcastColors() {
-    this.#showLineProblems(this.#foregroundInput);
-    this.#showLineProblems(this.#backgroundInput);
+    this.#showAllLineProblems();
     emit(EVENTS.colorsChanged, this.#readColors());
     this.#updateUrl();
   }
@@ -164,6 +219,11 @@ class ColorFormElement extends HTMLElement {
     emit(EVENTS.hiddenLevelsChanged, this.#hiddenLevels());
   }
 
+  #showAllLineProblems() {
+    this.#showLineProblems(this.#foregroundInput);
+    this.#showLineProblems(this.#backgroundInput);
+  }
+
   #showLineProblems(textarea) {
     const invalid = findInvalidLines(textarea.value);
 
@@ -175,12 +235,20 @@ class ColorFormElement extends HTMLElement {
 
   #updateUrl() {
     const size = this.#tileSize.size;
+    const foreground = this.#foregroundInput.value;
+    const background = this.#backgroundInput.value;
+
+    // Once edited, it is no longer the palette that was shared.
+    if (foreground !== this.#shared?.foreground || background !== this.#shared?.background) {
+      this.#shared = null;
+    }
 
     const query = toQuery({
-      background: this.#backgroundInput.value,
-      foreground: this.#foregroundInput.value,
+      background,
+      foreground,
       tileSize: size === this.#tileSize.initial ? null : size,
       hidden: this.#hiddenLevels(),
+      name: this.#shared?.name,
     });
 
     // Replaced rather than pushed: Back leaves the page, and Forward returns to the latest state.
@@ -231,7 +299,10 @@ class ColorFormElement extends HTMLElement {
 
     if (!separate) {
       this.#savedForeground = this.#foregroundInput.value;
-      this.#foregroundInput.value = this.#backgroundInput.value;
+      // Without backgrounds the rows already show the text colors, so those stay.
+      if (this.#backgroundInput.value.trim()) {
+        this.#foregroundInput.value = this.#backgroundInput.value;
+      }
       this.#backgroundInput.value = "";
       return;
     }
@@ -245,8 +316,17 @@ class ColorFormElement extends HTMLElement {
     }
   }
 
+  // Empty backgrounds mean one list for both, as in the address.
+  #applyPalette({ foreground, background }) {
+    this.#foregroundInput.value = foreground;
+    this.#backgroundInput.value = background;
+    this.#savedForeground = undefined;
+    this.#form.classList.toggle("cg-color-form--separate-lists", background.length > 0);
+    this.#broadcastColors();
+  }
+
   #loadFromUrl() {
-    const { background, foreground, tileSize, hidden } = fromQuery(window.location.search);
+    const { background, foreground, tileSize, hidden, name } = fromQuery(window.location.search);
 
     if (foreground !== null) {
       this.#foregroundInput.value = foreground;
@@ -264,6 +344,15 @@ class ColorFormElement extends HTMLElement {
 
     if (this.#backgroundInput.value.length > 0) {
       this.#toggleSeparateLists();
+    }
+
+    // As read back from the fields, which normalize line breaks.
+    if (name !== null && foreground !== null) {
+      this.#shared = {
+        name,
+        foreground: this.#foregroundInput.value,
+        background: this.#backgroundInput.value,
+      };
     }
   }
 }
