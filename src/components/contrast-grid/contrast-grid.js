@@ -1,5 +1,6 @@
 import { qs, qsa, delegate } from "../../shared/dom.js";
 import { EVENTS, emit, on } from "../../shared/events.js";
+import { formatNumber, t } from "../../shared/i18n.js";
 import {
   getContrastRatioForHex,
   getLevel,
@@ -71,6 +72,14 @@ class ContrastGridElement extends HTMLElement {
     }, options);
     on(EVENTS.tileSizeChanged, (tileSize) => this.#changeTileSize(tileSize), options);
 
+    on(EVENTS.languageChanged, () => {
+      this.#status.textContent = "";
+      // Nothing is drawn yet when the language is first set.
+      if (this.#colors) {
+        this.#updateGrid(this.#colors);
+      }
+    }, options);
+
     delegate(
       this,
       "click",
@@ -81,6 +90,12 @@ class ContrastGridElement extends HTMLElement {
       },
       options,
     );
+
+    // Only has an effect on touch screens, see the hover media query in the CSS.
+    delegate(this, "click", ".cg-contrast-grid__key-swatch, .cg-contrast-grid__tile", (_, tapped) => {
+      qs(".cg-contrast-grid--revealed", this)?.classList.remove("cg-contrast-grid--revealed");
+      tapped.classList.add("cg-contrast-grid--revealed");
+    }, options);
 
     delegate(this, "click", ".cg-contrast-grid__key-swatch-copy", (_, action) =>
       this.#copy(action),
@@ -101,11 +116,11 @@ class ContrastGridElement extends HTMLElement {
     try {
       await navigator.clipboard.writeText(hex);
     } catch {
-      this.#status.textContent = `Could not copy ${hex}`;
+      this.#status.textContent = t("grid.copyFailed", hex);
       return;
     }
 
-    this.#status.textContent = `Copied ${hex}`;
+    this.#status.textContent = t("grid.copied", hex);
     action.classList.add("cg-contrast-grid__key-swatch-copy--done");
     setTimeout(
       () => action.classList.remove("cg-contrast-grid__key-swatch-copy--done"),
@@ -121,11 +136,11 @@ class ContrastGridElement extends HTMLElement {
     }
 
     if (this.#colors.foregroundColors.some((c) => c.hex === suggestion.hex)) {
-      this.#status.textContent = `${suggestion.hex} is already in the list`;
+      this.#status.textContent = t("grid.alreadyListed", suggestion.hex);
       return;
     }
 
-    this.#status.textContent = `Added ${suggestion.hex} for ${suggestion.level}`;
+    this.#status.textContent = t("grid.suggested", suggestion.hex, suggestion.level);
     emit(EVENTS.suggestColor, foreground, suggestion.hex, suggestion.level);
   }
 
@@ -154,7 +169,7 @@ class ContrastGridElement extends HTMLElement {
       this,
     )?.focus();
 
-    this.#status.textContent = `${action.dataset.name} moved to position ${to + 1} of ${order.length}`;
+    this.#status.textContent = t("grid.moved", action.dataset.name, to + 1, order.length);
   }
 
   #fillMoveActions(swatch, color, index, count) {
@@ -164,10 +179,12 @@ class ContrastGridElement extends HTMLElement {
       const { direction } = action.dataset;
       const target = index + MOVE_STEPS[direction];
 
+      const label = t(`grid.move.${direction}`, name);
+
       action.dataset.name = name;
-      action.setAttribute("aria-label", `Move ${name} ${direction}`);
+      action.setAttribute("aria-label", label);
       action.setAttribute("aria-disabled", String(target < 0 || target >= count));
-      action.title = `Move ${direction}`;
+      action.title = label;
     });
   }
 
@@ -191,12 +208,12 @@ class ContrastGridElement extends HTMLElement {
     const removeAction = qs(".cg-contrast-grid__key-swatch-remove", swatch);
     removeAction.dataset.hex = hex;
     removeAction.dataset.colorset = colorset;
-    removeAction.setAttribute("aria-label", `Remove ${hex}`);
+    removeAction.setAttribute("aria-label", t("grid.remove", hex));
 
     const copyAction = qs(".cg-contrast-grid__key-swatch-copy", swatch);
     copyAction.dataset.hex = hex;
-    copyAction.setAttribute("aria-label", `Copy ${hex}`);
-    copyAction.title = `Copy ${hex}`;
+    copyAction.setAttribute("aria-label", t("grid.copy", hex));
+    copyAction.title = t("grid.copy", hex);
 
     return {
       text: qs(".cg-contrast-grid__key-swatch-label-text", swatch),
@@ -287,7 +304,7 @@ class ContrastGridElement extends HTMLElement {
     this.#showOrHide(tile);
     this.#markContrastClasses(tile, background);
 
-    qs(".cg-contrast-grid__contrast-ratio", tile).textContent = ratio;
+    qs(".cg-contrast-grid__contrast-ratio", tile).textContent = formatNumber(ratio);
     badge.textContent = level;
     badge.classList.add(`cg-contrast-grid__level-badge--${tile.dataset.level}`);
 
@@ -304,8 +321,8 @@ class ContrastGridElement extends HTMLElement {
     }
 
     const label = next.reachable
-      ? `Add a text color that passes ${next.level}`
-      : `${next.level} is out of reach on this background`;
+      ? t("grid.suggest", next.level)
+      : t("grid.outOfReach", next.level);
     button.setAttribute("aria-label", label);
     button.setAttribute("aria-disabled", String(!next.reachable));
     button.title = label;

@@ -1,0 +1,79 @@
+.cg-preferences {
+    display: flex;
+    gap: var(--cg-space-sm);
+    justify-content: space-between;
+    padding: var(--cg-space-sm) var(--cg-space-md) 0;
+}
+
+.cg-preferences__group {
+    border: solid 1px var(--cg-border);
+    border-radius: var(--cg-radius);
+    display: flex;
+    margin: 0;
+    min-width: 0;
+    padding: 0;
+}
+
+/* Only for screen readers, as the options speak for themselves. */
+.cg-preferences__legend,
+.cg-preferences__name {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.cg-preferences__option {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    font-size: var(--cg-font-size-sm);
+    height: 30px;
+    justify-content: center;
+    position: relative;
+    width: 36px;
+
+    &:hover {
+        color: var(--cg-link-hover);
+    }
+
+    &:has(:checked) {
+        background: var(--cg-link);
+        color: var(--cg-page);
+    }
+
+    &:has(:focus-visible) {
+        outline: 2px solid var(--cg-text);
+        outline-offset: 2px;
+        z-index: 1;
+    }
+
+    cg-icon {
+        fill: currentColor;
+        height: var(--cg-font-size);
+        width: var(--cg-font-size);
+    }
+}
+
+/* Covers its option invisibly, so it stays focusable and reachable by touch exploration. */
+.cg-preferences__input {
+    cursor: inherit;
+    height: 100%;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    position: absolute;
+    width: 100%;
+}
+
+/* A Windows contrast theme drops the background that marks the selected option. */
+@media (forced-colors: active) {
+    .cg-preferences__option:has(:checked) {
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+    }
+}

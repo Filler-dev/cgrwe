@@ -49,7 +49,8 @@ export class TileSize {
   }
 
   #normalize(raw) {
-    const value = Number(raw);
+    // Number("") is 0, which would turn an emptied field into the minimum.
+    const value = String(raw).trim() === "" ? NaN : Number(raw);
     return Number.isFinite(value)
       ? Math.min(this.#max, Math.max(this.#min, Math.round(value)))
       : this.initial;
