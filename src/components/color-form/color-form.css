@@ -11,6 +11,21 @@
     margin-bottom: var(--cg-space-md);
 }
 
+.cg-color-form__colors-header {
+    align-items: center;
+    display: flex;
+    gap: var(--cg-space-xs);
+    justify-content: space-between;
+    margin-bottom: var(--cg-space-sm);
+}
+
+.cg-color-form__colors-title {
+    font-size: var(--cg-font-size);
+    font-weight: bold;
+    margin: 0;
+}
+
+.cg-color-form__copy-link,
 .cg-color-form__eyedropper,
 .cg-color-form__swap {
     align-items: center;
@@ -37,6 +52,32 @@
     }
 }
 
+.cg-color-form__copy-link {
+    margin-bottom: 0;
+    min-height: 24px;
+    white-space: nowrap;
+}
+
+.cg-color-form__link-status {
+    color: var(--cg-error);
+    font-size: var(--cg-font-size-sm);
+    margin: 0 0 var(--cg-space-sm);
+}
+
+/* Only for screen readers: the button itself shows that the link was copied, and the heading
+   above names a single list. */
+.cg-color-form__link-status:not([data-error]),
+.cg-color-form:not(.cg-color-form--separate-lists) .cg-color-form__foreground-label {
+    clip-path: inset(50%);
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.cg-color-form__copy-link-icon,
 .cg-color-form__eyedropper-icon,
 .cg-color-form__swap-icon {
     fill: currentColor;

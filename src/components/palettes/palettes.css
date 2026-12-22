@@ -1,0 +1,126 @@
+.cg-palettes {
+    padding: 0 var(--cg-space-md) var(--cg-space-md);
+}
+
+.cg-palettes__title {
+    font-size: var(--cg-font-size);
+    font-weight: bold;
+    margin: 0 0 var(--cg-space-sm);
+
+    /* Only takes the focus when the button that had it is gone. */
+    &:focus {
+        outline: none;
+    }
+}
+
+.cg-palettes__form {
+    display: flex;
+    gap: var(--cg-space-xs);
+}
+
+/* No width of their own, as a long name must not widen the sidebar, which sizes to its content. */
+.cg-palettes__field,
+.cg-palettes__load {
+    flex: 1;
+    min-width: 0;
+    width: 0;
+}
+
+.cg-palettes__field {
+    border: solid 1px var(--cg-border);
+    border-radius: var(--cg-radius);
+    font-family: var(--cg-font);
+    font-size: var(--cg-font-size);
+    min-height: 30px;
+    padding: 2px var(--cg-space-xs);
+}
+
+.cg-palettes__save {
+    background: var(--cg-page);
+    border: solid 1px var(--cg-border);
+    border-radius: var(--cg-radius);
+    color: var(--cg-link);
+    cursor: pointer;
+    font-family: var(--cg-font);
+    font-size: var(--cg-font-size-sm);
+    padding: 0 var(--cg-space-sm);
+
+    &:hover {
+        border-color: currentColor;
+        color: var(--cg-link-hover);
+    }
+}
+
+.cg-palettes__message {
+    font-size: var(--cg-font-size-sm);
+    margin-top: var(--cg-space-xs);
+}
+
+.cg-palettes__status {
+    overflow-wrap: anywhere;
+
+    &[data-error] {
+        color: var(--cg-error);
+    }
+}
+
+.cg-palettes__undo,
+.cg-palettes__load {
+    background: none;
+    border: 0;
+    color: var(--cg-link);
+    cursor: pointer;
+    font-family: var(--cg-font);
+    font-size: var(--cg-font-size-sm);
+    min-height: 24px;
+    padding: 0;
+
+    &:hover {
+        color: var(--cg-link-hover);
+        text-decoration: underline;
+    }
+}
+
+.cg-palettes__load {
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cg-palettes__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cg-palettes__item {
+    align-items: center;
+    display: flex;
+    gap: 4px;
+    min-height: 32px;
+}
+
+.cg-palettes__action {
+    align-items: center;
+    background: none;
+    border: 0;
+    border-radius: var(--cg-radius);
+    color: var(--cg-muted);
+    cursor: pointer;
+    display: inline-flex;
+    height: 28px;
+    justify-content: center;
+    padding: 0;
+    width: 28px;
+
+    &:hover {
+        background: rgb(128 128 128 / .3);
+    }
+
+    cg-icon {
+        fill: currentColor;
+        height: var(--cg-font-size-sm);
+        width: var(--cg-font-size-sm);
+    }
+}

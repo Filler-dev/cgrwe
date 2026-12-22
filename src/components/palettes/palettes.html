@@ -1,0 +1,27 @@
+<div class="cg-palettes" role="group" aria-labelledby="cg-palettes__title">
+    <h2 id="cg-palettes__title" class="cg-palettes__title" tabindex="-1" data-i18n="palettes.title">Your palettes</h2>
+    <form class="cg-palettes__form">
+        <input type="text" class="cg-palettes__field cg-palettes__name" maxlength="60" autocomplete="off" aria-label="Palette name" data-i18n-label="palettes.name">
+        <button type="submit" class="cg-palettes__save" data-i18n="palettes.save">Save</button>
+    </form>
+    <div class="cg-palettes__message">
+        <span class="cg-palettes__status" role="status"></span>
+        <button type="button" class="cg-palettes__undo" data-i18n="palettes.undo" hidden>Undo</button>
+    </div>
+    <ul class="cg-palettes__list" hidden></ul>
+</div>
+
+<template class="cg-palettes__item-template">
+    <li class="cg-palettes__item">
+        <button type="button" class="cg-palettes__load"></button>
+        <button type="button" class="cg-palettes__action cg-palettes__share">
+            <cg-icon name="link"></cg-icon>
+        </button>
+        <button type="button" class="cg-palettes__action cg-palettes__rename">
+            <cg-icon name="rename"></cg-icon>
+        </button>
+        <button type="button" class="cg-palettes__action cg-palettes__remove">
+            <cg-icon name="delete"></cg-icon>
+        </button>
+    </li>
+</template>

@@ -383,6 +383,34 @@
     }
 }
 
+/* Without a mouse, the first tap only reveals the controls. Otherwise it could hit an
+   invisible button and remove a color. Not by :hover, which a tap sets before its click. */
+@media (hover: none) {
+    .cg-contrast-grid__key-swatch:not(.cg-contrast-grid--revealed, :focus-within) .cg-contrast-grid__key-swatch-controls,
+    .cg-contrast-grid__tile:not(.cg-contrast-grid--revealed, :focus-within) .cg-contrast-grid__suggest {
+        pointer-events: none;
+    }
+
+    .cg-contrast-grid--revealed .cg-contrast-grid__key-swatch-controls,
+    .cg-contrast-grid--revealed .cg-contrast-grid__suggest:not([aria-disabled="true"]) {
+        opacity: 1;
+    }
+}
+
+/* Narrow screens: see global.css for the layout around the grid. */
+@media (max-width: 700px) {
+    .cg-contrast-grid {
+        /* Leaves a strip of the page to scroll by. */
+        max-height: 75vh;
+    }
+
+    /* Just wide enough for the five controls of a row. */
+    .cg-contrast-grid__corner,
+    .cg-contrast-grid__key-swatch--background {
+        min-width: 132px;
+    }
+}
+
 /* With one color there is nothing to remove or reorder. */
 .cg-contrast-grid--single-color {
     .cg-contrast-grid__key-swatch-remove,
