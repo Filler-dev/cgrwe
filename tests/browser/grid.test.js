@@ -1,7 +1,7 @@
-import { beforeAll, describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test } from "vitest";
 import { enterColors, mountApp, qs, qsa, rowHexes, textarea, tile, tileElement } from "./app.js";
 
-beforeAll(mountApp);
+beforeEach(mountApp);
 
 describe("contrast grid", () => {
   test("renders the default palette", () => {
@@ -52,6 +52,38 @@ describe("contrast grid", () => {
     expect(dark(qs('.cg-contrast-grid__key-swatch--background[data-hex="#767676"]'))).toBe(true);
     expect(dark(tileElement("#767676", "#000000"))).toBe(true);
     expect(dark(tileElement("#000000", "#767676"))).toBe(false);
+  });
+
+  test("offers no removing or moving with a single color", async () => {
+    enterColors("#FF8000\n");
+    await expect.poll(rowHexes).toEqual(["#FF8000"]);
+
+    const controls = qsa(
+      ".cg-contrast-grid__key-swatch-remove, .cg-contrast-grid__key-swatch-move, .cg-contrast-grid__key-swatch-drag-handle",
+    );
+    expect(controls.length).toBeGreaterThan(0);
+    expect(controls.every((control) => getComputedStyle(control).display === "none")).toBe(true);
+    expect(qs(".cg-contrast-grid__tile-spacer")).not.toBeNull();
+  });
+
+  test("stays empty, without a message, for an empty list", async () => {
+    enterColors("");
+    await expect.poll(rowHexes).toEqual([]);
+
+    expect(qsa(".cg-contrast-grid__key-swatch--foreground")).toEqual([]);
+    expect(qs("#cg-color-form__foreground-colors-error").textContent).toBe("");
+  });
+});
+
+describe("components", () => {
+  test("drop their listeners when taken off the page", () => {
+    const oldTextarea = textarea();
+    mountApp();
+
+    qs('.cg-contrast-grid__key-swatch--background[data-hex="#FFFFFF"] .cg-contrast-grid__key-swatch-remove').click();
+
+    expect(oldTextarea.value).toContain("#FFFFFF");
+    expect(textarea().value).not.toContain("#FFFFFF");
   });
 });
 

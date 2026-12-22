@@ -1,7 +1,7 @@
-import { beforeAll, describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 import { enterColors, mountApp, qs, textarea } from "./app.js";
 
-beforeAll(mountApp);
+beforeEach(mountApp);
 
 describe("address bar", () => {
   test("is replaced, not pushed, so Back leaves the page", async () => {
@@ -40,11 +40,6 @@ describe("address bar", () => {
     qs("#cg-color-form__show-contrast--fail").click();
 
     await expect.poll(() => replace.mock.lastCall?.[2]).toBe("/?bg=000000%0A&fg=FFFFFF%0A&size=118&hide=fail");
-
-    qs("#cg-color-form__show-contrast--fail").click();
-    size.value = "80";
-    size.dispatchEvent(new Event("change"));
-    qs(".cg-color-form__use-one-list").click();
   });
 
   test("is not overwritten by submitting the form with Enter", () => {
